@@ -1,0 +1,8 @@
+.leaderboard { display: grid; }
+.leaderboard-row { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 6px; background: var(--card); }
+.leaderboard-rank { color: var(--muted); }
+.leaderboard-name { overflow-wrap: anywhere; }
+.leaderboard-row.is-you { background: var(--ink); color: #fff; font-weight: 750; }
+.leaderboard-row.is-you .leaderboard-rank { color: inherit; }
+.leaderboard-row.after-gap { position: relative; margin-top: 18px; }
+.leaderboard-row.after-gap::before { content: ''; position: absolute; top: -11px; left: 8px; right: 8px; border-top: 3px dotted var(--muted); }

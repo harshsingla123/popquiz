@@ -1,0 +1,24 @@
+/* Kept tight so the result, answers and top 5 fit on a 360x640 phone. */
+.reveal { display: grid; gap: 10px; }
+.reveal-result { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 16px; border-radius: var(--radius); color: #fff; }
+.reveal-result h1 { font-size: clamp(1.5rem, 7vw, 2.25rem); }
+.reveal-result.is-right { background: var(--green); }
+.reveal-result.is-wrong { background: var(--red); }
+.reveal-result.is-none { background: var(--ink); }
+.reveal-icon { flex: none; width: 1.5rem; height: 1.5rem; }
+
+.reveal-question { display: grid; gap: 8px; padding: 14px; }
+.reveal-question h2 { font: 700 1.05rem/1.3 var(--body); overflow-wrap: anywhere; }
+.reveal-answer { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.reveal-answer span { min-width: 0; }
+.reveal-answer small { display: block; font-size: 0.85rem; font-weight: 600; }
+.reveal-answer.is-right { background: var(--green-soft); color: var(--green); }
+.reveal-answer.is-wrong { background: var(--red-soft); color: var(--red-dark); }
+.reveal-scores { padding: 8px; }
+
+@media (min-width: 600px) {
+  .reveal { gap: 20px; }
+  .reveal-question { padding: 20px; gap: 12px; }
+  .reveal-question h2 { font-size: 1.3rem; }
+  .reveal-scores { padding: 12px; }
+}

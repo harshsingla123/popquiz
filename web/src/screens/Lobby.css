@@ -1,0 +1,24 @@
+.lobby-ticket { border-radius: var(--radius); overflow: hidden; text-align: center; }
+.lobby-code { padding: 20px 12px 24px; background: var(--red); color: #fff; font-weight: 650; }
+/* Sized so four wide letters (W, M) still fit at 360px. */
+.lobby-code h1 { font-size: clamp(3rem, 18vw, 6.5rem); letter-spacing: 0.04em; margin-right: -0.04em; white-space: nowrap; }
+
+.lobby-stub { position: relative; display: grid; gap: 12px; padding: 24px 20px 20px; background: var(--card); border-top: 3px dashed var(--red); }
+/* The notches where the stub tears off: page-coloured circles over each edge. */
+.lobby-stub::before, .lobby-stub::after { content: ''; position: absolute; top: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--page); }
+.lobby-stub::before { left: -12px; }
+.lobby-stub::after { right: -12px; }
+.lobby-stub .field { text-align: left; }
+.lobby-copied { font-weight: 650; }
+.lobby-copied:empty { margin-top: -12px; }
+
+.lobby-waiting { text-align: center; font-size: 1.1rem; font-weight: 650; overflow-wrap: anywhere; }
+
+.lobby-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.lobby-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); column-gap: 24px; }
+.lobby-players li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); animation: lobby-arrive 0.25s ease-out; }
+.lobby-players li .muted { flex: none; }
+.lobby-name { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
+@keyframes lobby-arrive { from { opacity: 0; transform: translateY(8px); } }
+
+.lobby-leave { justify-self: center; min-height: 44px; padding: 8px 16px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

@@ -1,0 +1,21 @@
+.final, .final-actions { display: grid; gap: 16px; }
+.final-result { display: grid; gap: 8px; min-height: 120px; align-content: center; text-align: center; }
+.final-result h1 { font-size: clamp(2.25rem, 11vw, 4rem); overflow-wrap: anywhere; }
+.final-result h1.is-small { font-size: clamp(1.4rem, 6.5vw, 2.5rem); }
+.final-label { display: block; margin-bottom: 8px; font: 650 1.1rem/1.3 var(--body); }
+.final-winner { display: block; color: var(--red); }
+.final-score { font-size: 1.3rem; font-weight: 750; }
+.final-scores { display: grid; gap: 10px; padding: 16px 12px; }
+.final-scores h2 { padding: 0 8px; }
+.final-actions p { text-align: center; font-weight: 650; overflow-wrap: anywhere; }
+
+/* One burst of popcorn, then gone. */
+.final-popcorn { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.final-popcorn i { position: absolute; top: 28vh; left: 50%; width: 18px; height: 16px; border-radius: 50% 45% 55% 40%; background: #fff; box-shadow: 8px 5px 0 -2px #fff3cf, -7px 6px 0 -2px #fff, 1px 9px 0 -3px var(--line); opacity: 0; animation: final-pop 1.7s both; }
+@keyframes final-pop {
+  0% { opacity: 1; transform: scale(0.3); animation-timing-function: ease-out; }
+  35% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--turn) / 2)); animation-timing-function: ease-in; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), 75vh) rotate(var(--turn)); }
+}
+@media (prefers-reduced-motion: reduce) { .final-popcorn { display: none; } }

@@ -1,0 +1,5 @@
+/* Only focused by script, so an outline around the whole page would mean nothing. */
+.app-main:focus { outline: none; }
+
+.app-status { position: sticky; top: 8px; z-index: 1; max-width: 560px; margin: 0 auto; }
+.app-status p { margin-bottom: 12px; padding: 10px 14px; border: 2px solid var(--ink); }
