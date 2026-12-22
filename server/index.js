@@ -35,7 +35,7 @@ async function limitPosts(req, res, next) {
   next();
 }
 
-const app = express();
+export const app = express();
 app.disable('x-powered-by');
 
 app.get('/api/health', async (req, res) => {
@@ -174,12 +174,11 @@ function onConnection(ws) {
 
 // --- Start and stop ---
 
-export async function start(port = PORT) {
+/** Everything but listening, which Vercel does itself (api/server.js). */
+export function createGameServer() {
   const server = createServer(app);
   const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 4096 });
   wss.on('connection', onConnection);
-  server.listen(port);
-  await once(server, 'listening');
 
   const subscriber = createSubscriber();
   subscriber.on('pmessage', (pattern, channel) => refresh(channel.slice('events:'.length)));
@@ -208,6 +207,13 @@ export async function start(port = PORT) {
     subscriber.disconnect();
     redis.disconnect();
   }
+  return { server, close };
+}
+
+export async function start(port = PORT) {
+  const { server, close } = createGameServer();
+  server.listen(port);
+  await once(server, 'listening');
   return { port: server.address().port, close };
 }
 

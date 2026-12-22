@@ -19,6 +19,17 @@ shared between them. The terminal also prints the address for phones on the same
 
 `npm test` runs every test, each file with its own redis-ts.
 
+## Deploy to Vercel
+
+`api/server.js` runs the same server as one Vercel Function, and `vercel.json` routes `/api` and `/ws` to it. redis-ts
+can't run there, so the project needs a hosted Redis that sets `REDIS_URL` (Upstash's free plan does). Then:
+
+```
+vercel deploy --prod
+```
+
+On the free Vercel plan a connection lasts at most 5 minutes; the web app then reconnects by itself.
+
 ## Why it needs Redis
 
 Players of one room can be on different servers, so scores and messages can't live in one server's memory.
