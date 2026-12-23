@@ -134,7 +134,7 @@ export function viewFor(room, playerId) {
     })),
     question: question && {
       number: room.index + 1, total: room.total,
-      text: question.text, choices: question.choices, difficulty: question.difficulty,
+      text: question.text, choices: question.choices,
       yourChoice: answers[playerId]?.choice ?? null,
       correct: reveal ? question.correct : null,
       yourPoints: reveal ? (points[playerId] ?? 0) : null,

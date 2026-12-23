@@ -47,7 +47,7 @@ Players of one room can be on different servers, so scores and messages can't li
 | Leaderboard | `ZADD`, `ZRANGE ... WITHSCORES` |
 | Only one server moves the game on; another takes over if it dies | `SET ... NX EX` |
 | Giving points and changing phase together | `MULTI`, `EXEC` |
-| Stock of questions, because the source allows one request per 5 seconds | `RPUSH`, `LPOP`, `SADD` |
+| A shuffled deck per category, so nothing repeats until all 60 were played | `LPOP`, `RPUSH`, `DEL` |
 | Limiting how fast rooms are made and joined | `INCR`, `EXPIRE` |
 
 [docs/SPEC.md](docs/SPEC.md) describes the data, modules and messages.
@@ -59,7 +59,6 @@ Players of one room can be on different servers, so scores and messages can't li
 - redis-ts has no password. The start script opens it to this computer only; keep it that way.
 - Servers on different machines need clocks that agree, because deadlines are clock times.
 
-## Credits
+## Questions
 
-Questions come from [Open Trivia DB](https://opentdb.com) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)),
-with 60 built-in ones for when it can't be reached.
+180 easy ones about popular titles, 60 per category, in [server/questionList.js](server/questionList.js).

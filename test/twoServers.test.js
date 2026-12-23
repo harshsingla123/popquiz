@@ -15,8 +15,7 @@ before(async () => {
     servers.push(
       spawn(process.execPath, [path.resolve(import.meta.dirname, '../server/index.js')], {
         stdio: ['ignore', 'ignore', 'inherit'],
-        // An unreachable question source: the game must run on the built-in questions.
-        env: { ...process.env, PORT: port, SERVER_ID: `s${port}`, OPENTDB_URL: 'http://127.0.0.1:9' },
+        env: { ...process.env, PORT: port, SERVER_ID: `s${port}` },
       }),
     );
   }

@@ -64,7 +64,6 @@ export default function Question({ state, answer, clockOffset }) {
       <header className="question-top">
         <div>
           <p className="question-count num">Question {question.number} of {question.total}</p>
-          <p className="question-difficulty">{question.difficulty}</p>
         </div>
         <Countdown deadline={deadline} clockOffset={clockOffset} />
       </header>

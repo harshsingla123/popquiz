@@ -24,10 +24,10 @@ Points are only given at reveal, so scores never leak who was right early.
 
 ## Server modules (ES modules, plain JS)
 **`server/questions.js`**
-- `pickQuestions(category, count)` -> array of `{ text, choices: string[4], correct: 0-3, difficulty, category }`, choices
-  shuffled, no duplicates. `mixed` draws from all three.
-- `startRefilling()` -> fetches Open Trivia DB in the background, returns a stop function.
-**`server/fallbackQuestions.js`**: `export default [{ category, difficulty, text, correct, wrong: [3 strings] }]`
+- `pickQuestions(category, count)` -> array of `{ text, choices: string[4], correct: 0-3, category }`, choices
+  shuffled, no duplicates. `mixed` draws from all three. Draws from `deck:<category>`, a shuffled list shared by all servers
+  that is refilled when it runs out.
+**`server/questionList.js`**: `export default [{ category, text, correct, wrong: [3 strings] }]`
 **`server/rooms.js`**
 - `createRoom({ name, category })`, `joinRoom(code, { name })` -> `{ code, playerId, token }`; throw `AppError`.
 - `authenticate(code, playerId, token)` -> boolean
@@ -67,7 +67,7 @@ Server -> client:
 { type: "state", now, server, code, category, phase, step, deadline,   // now: server clock in ms
   you: { id, name, score, rank /* 1-based */, isHost },
   players: [{ id, name, score, isHost, answered /* boolean */ }],       // highest score first
-  question: null | { number /* 1-based */, total, text, choices, difficulty, yourChoice /* 0-3 | null */,
+  question: null | { number /* 1-based */, total, text, choices, yourChoice /* 0-3 | null */,
                      correct /* 0-3, only in reveal, else null */, yourPoints /* only in reveal, else null */ } }
 ```
 

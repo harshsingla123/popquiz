@@ -3,12 +3,6 @@ import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
 import { WebSocket } from 'ws';
 
-// The question refill must not reach the real Open Trivia DB; our own requests still go out.
-const realFetch = globalThis.fetch;
-globalThis.fetch = async (url, options) => {
-  if (!String(url).startsWith('http://127.0.0.1:')) throw new Error('no network in tests');
-  return realFetch(url, options);
-};
 process.env.IP_HEADER = 'x-real-ip';
 const { start } = await import('../server/index.js');
 const { redis } = await import('../server/redis.js');

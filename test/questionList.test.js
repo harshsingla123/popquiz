@@ -1,18 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import questions from '../server/fallbackQuestions.js';
+import questions from '../server/questionList.js';
 
-test('has 20 questions per category', () => {
-  assert.equal(questions.length, 60);
+test('has 60 questions per category', () => {
+  assert.equal(questions.length, 180);
   for (const category of ['movies', 'series', 'anime']) {
-    assert.equal(questions.filter((q) => q.category === category).length, 20, category);
+    assert.equal(questions.filter((q) => q.category === category).length, 60, category);
   }
 });
 
 test('every question has a valid shape, distinct options and fits the screen', () => {
   for (const q of questions) {
-    assert.deepEqual(Object.keys(q).sort(), ['category', 'correct', 'difficulty', 'text', 'wrong']);
-    assert.ok(['easy', 'medium', 'hard'].includes(q.difficulty), q.text);
+    assert.deepEqual(Object.keys(q).sort(), ['category', 'correct', 'text', 'wrong']);
     assert.ok(q.text.trim() && q.text.length < 120, q.text);
     assert.equal(q.wrong.length, 3, q.text);
     const options = [q.correct, ...q.wrong];

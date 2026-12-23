@@ -9,7 +9,7 @@ const { authenticate, createRoom, joinRoom, loadRoom, viewFor } = await import('
 
 const rejects = (promise, status, message = /./) =>
   assert.rejects(promise, (err) => err.status === status && message.test(err.message));
-const question = { text: 'Who?', choices: ['Ann', 'Ben', 'Cat', 'Dan'], correct: 2, difficulty: 'easy', category: 'anime' };
+const question = { text: 'Who?', choices: ['Ann', 'Ben', 'Cat', 'Dan'], correct: 2, category: 'anime' };
 
 /** A room with two players in the given phase; the question was asked in step 1. */
 async function playedRoom(phase, step) {
@@ -97,7 +97,7 @@ test('question phase: loads the answers and leaks nothing', async () => {
   const { choices, ...rest } = view.question;
   assert.deepEqual(choices, question.choices);
   assert.deepEqual(rest, {
-    number: 2, total: 2, text: 'Who?', difficulty: 'easy', yourChoice: null, correct: null, yourPoints: null,
+    number: 2, total: 2, text: 'Who?', yourChoice: null, correct: null, yourPoints: null,
   });
   assert.deepEqual(view.players.map((p) => [p.name, p.answered, p.isHost]), [['Leo', true, false], ['Mia', false, true]]);
   const text = JSON.stringify(view);

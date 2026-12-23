@@ -6,7 +6,6 @@ import { WebSocket, WebSocketServer } from 'ws';
 import { IP_HEADER, PORT, SERVER_ID } from './config.js';
 import { AppError } from './errors.js';
 import { schedule, startGame, submitAnswer, unschedule } from './game.js';
-import { startRefilling } from './questions.js';
 import { createSubscriber, execAll, redis } from './redis.js';
 import { authenticate, createRoom, joinRoom, loadRoom, viewFor } from './rooms.js';
 
@@ -188,7 +187,6 @@ export function createGameServer() {
   subscriber.on('ready', () => subscriber.psubscribe('events:*').then(refreshAll, logError));
   redis.on('ready', refreshAll); // loads that failed while redis was down
 
-  const stopRefilling = startRefilling();
   const heartbeat = setInterval(() => {
     for (const ws of wss.clients) {
       if (!ws.alive) ws.terminate();
@@ -199,7 +197,6 @@ export function createGameServer() {
 
   async function close() {
     clearInterval(heartbeat);
-    stopRefilling();
     for (const ws of wss.clients) ws.terminate();
     const closed = once(server, 'close');
     server.close();

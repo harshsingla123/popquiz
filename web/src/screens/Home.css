@@ -28,5 +28,3 @@
 .home-category:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .home-category input:focus-visible { outline: none; }
 
-.home-credit { font-size: 0.9rem; text-align: center; }
-.home-credit a { color: inherit; }
