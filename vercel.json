@@ -6,7 +6,7 @@
   "regions": ["bom1"],
   "functions": { "api/server.js": { "maxDuration": 300 } },
   "redirects": [
-    { "source": "/:path*", "destination": "https://popquiz-production-b0c827fc.up.railway.app/:path*", "permanent": false }
+    { "source": "/(.*)", "destination": "https://popquiz-production-b0c827fc.up.railway.app/$1", "permanent": false }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/server" },
