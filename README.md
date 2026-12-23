@@ -19,16 +19,21 @@ shared between them. The terminal also prints the address for phones on the same
 
 `npm test` runs every test, each file with its own redis-ts.
 
-## Deploy to Vercel
+## Hosting
 
-`api/server.js` runs the same server as one Vercel Function, and `vercel.json` routes `/api` and `/ws` to it. redis-ts
-can't run there, so the project needs a hosted Redis that sets `REDIS_URL` (Upstash's free plan does). Then:
+Live at https://popquiz-production-b0c827fc.up.railway.app, on Railway: one service runs redis-ts and one runs PopQuiz.
+redis-ts has no public address; PopQuiz reaches it over Railway's private network. Keep redis-ts at one copy, because
+the data is in its memory. Settings of the PopQuiz service:
 
-```
-vercel deploy --prod
-```
+| Variable | Value |
+|---|---|
+| `REDIS_URL` | `redis://redis-ts.railway.internal:6380` |
+| `IP_HEADER` | `x-real-ip`, so the rate limit counts each visitor |
 
-On the free Vercel plan a connection lasts at most 5 minutes; the web app then reconnects by itself.
+To deploy this folder: `railway up --service popquiz`.
+
+https://popquiz-rho.vercel.app forwards there. Without the `redirects` in `vercel.json` it would run PopQuiz on Vercel
+(`api/server.js`) with the hosted Redis in its own `REDIS_URL`, as redis-ts can't run on Vercel.
 
 ## Why it needs Redis
 

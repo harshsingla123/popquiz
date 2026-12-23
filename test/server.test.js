@@ -9,6 +9,7 @@ globalThis.fetch = async (url, options) => {
   if (!String(url).startsWith('http://127.0.0.1:')) throw new Error('no network in tests');
   return realFetch(url, options);
 };
+process.env.IP_HEADER = 'x-real-ip';
 const { start } = await import('../server/index.js');
 const { redis } = await import('../server/redis.js');
 const { port, close } = await start(0);
@@ -22,10 +23,10 @@ beforeEach(async () => {
   }
 });
 
-async function post(path, body) {
+async function post(path, body, headers) {
   const res = await fetch(`http://127.0.0.1:${port}/api/rooms${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
   return { status: res.status, body: await res.json() };
@@ -102,6 +103,12 @@ test('the 21st request in a minute is refused', async () => {
   // If the minute turned over halfway, the count started again.
   if (Math.floor(Date.now() / 60_000) !== Math.floor((Date.now() - 2000) / 60_000)) return;
   assert.deepEqual(statuses, [...Array(20).fill(400), 429]);
+});
+
+test('visitors behind the same proxy have separate limits', async () => {
+  const statuses = [];
+  for (let i = 0; i < 25; i++) statuses.push((await post('', {}, { 'x-real-ip': `203.0.113.${i}` })).status);
+  assert.deepEqual(statuses, Array(25).fill(400));
 });
 
 test('hello with a bad token is fatal', async () => {

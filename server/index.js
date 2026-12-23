@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import express from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
-import { PORT, SERVER_ID } from './config.js';
+import { IP_HEADER, PORT, SERVER_ID } from './config.js';
 import { AppError } from './errors.js';
 import { schedule, startGame, submitAnswer, unschedule } from './game.js';
 import { startRefilling } from './questions.js';
@@ -29,7 +29,8 @@ function safeMessage(err) {
 // --- HTTP ---
 
 async function limitPosts(req, res, next) {
-  const key = `limit:${req.ip}:${Math.floor(Date.now() / 60_000)}`;
+  const ip = (IP_HEADER && req.get(IP_HEADER)) || req.ip;
+  const key = `limit:${ip}:${Math.floor(Date.now() / 60_000)}`;
   const [count] = await execAll(redis.multi().incr(key).expire(key, 60));
   if (count > POSTS_PER_MINUTE) throw new AppError(429, 'Too many tries. Wait a minute and try again.');
   next();
